@@ -1,0 +1,52 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb-ha:pg17.7-ts2.24.0
+    container_name: tr_office_timescaledb
+    user: root
+    environment:
+      POSTGRES_PASSWORD: qwer1234
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+      - ./backups:/backups:ro
+      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+      - ./pre-restore.sql:/pre-restore.sql:ro
+      - ./post-restore.sql:/post-restore.sql:ro
+    command:
+      - postgres
+      - -c
+      - shared_buffers=2GB
+      - -c
+      - effective_cache_size=6GB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - work_mem=64MB
+      - -c
+      - max_connections=100
+      - -c
+      - max_worker_processes=8
+      - -c
+      - max_parallel_workers=4
+      - -c
+      - max_parallel_workers_per_gather=2
+      - -c
+      - timescaledb.max_background_workers=4
+      - -c
+      - shared_preload_libraries=timescaledb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 2G

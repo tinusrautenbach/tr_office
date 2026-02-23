@@ -1,0 +1,11 @@
+CREATE DATABASE "2z5";
+
+\c 2z5;
+
+CREATE EXTENSION IF NOT EXISTS timescaledb;
+CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
+
+SELECT timescaledb_pre_restore();
+
+CREATE SCHEMA IF NOT EXISTS met;
+GRANT ALL PRIVILEGES ON SCHEMA met TO "2z5_telegraf_user";

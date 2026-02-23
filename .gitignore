@@ -1,0 +1,24 @@
+# Database backups (large binary files)
+backups/*.dump
+backups/*.dump.*
+backups/*.aria2
+
+# PostgreSQL data directory
+postgres_data/
+postgres_data/*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Docker volumes
+*.volume
+
+# OS files
+.DS_Store
+Thumbs.db
